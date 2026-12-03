@@ -1,0 +1,5 @@
+$ python3 -m py_compile swing_analyzer.py tools/screen_rows.py && python3 -c "import csv,os;n={k:list(csv.DictReader(open(f'outputs/{k}_screened.csv'))) for k in ['player_forehand','player_backhand','pro_rally']};assert [len(v) for v in n.values()]==[17,19,6];assert [sum(r['flagged']=='no' for r in v) for v in n.values()]==[16,18,6];assert all(os.path.getsize(f'outputs/{k}_annotated.mp4')>100000 for k in n);t=open('outputs/coaching_report.md').read();assert 'no coaching cue is supported' in t;print('TENNIS OK')"
+
+TENNIS OK
+
+[exit code 0]
